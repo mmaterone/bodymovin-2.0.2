@@ -46,6 +46,7 @@ if (!Function.prototype.bm_bind) (function(){
   'helpers/renderQueueHelper.jsx',
   'utils/textCompHelper.jsx',
   'utils/generalUtils.jsx',
+  'utils/gradientRenameHelper.jsx',
   'reports/rendererTypes.jsx',
   'reports/builderTypes.jsx',
   'reports/messageTypes.jsx',
@@ -181,7 +182,7 @@ var globalVariables = ['bm_eventDispatcher','bm_generalUtils','bm_expressionHelp
 , 'bm_effectsHelper', 'bm_layerStylesHelper', 'bm_cameraHelper', 'bm_XMPHelper', 'bm_ProjectHelper', 'bm_markerHelper'
 , 'bm_textHelper', 'bm_boundingBox', 'bm_layerElement', 'bm_projectManager', 'bm_compsManager', 'bm_dataManager'
 , 'bm_renderManager', 'bm_downloadManager', 'bm_sourceHelper', 'bm_shapeHelper', 'bm_textAnimatorHelper'
-, 'bm_textShapeHelper', 'bm_essentialPropertiesHelper', 'bm_settingsHelper']
+, 'bm_textShapeHelper', 'bm_essentialPropertiesHelper', 'bm_settingsHelper', 'bm_gradientRenameHelper']
 var i, len = globalVariables.length;
 for(i = 0; i < len; i += 1) {
 	if(this[globalVariables[i]]) {

@@ -136415,6 +136415,7 @@
 	    shouldTrimData: false,
 	    skip_default_properties: false,
 	    not_supported_properties: false,
+	    should_rename: true,
 	    pretty_print: false,
 	    useCompNamesAsIds: false,
 	    export_mode: _ExportModes2.default.STANDARD,
@@ -150579,6 +150580,7 @@
 	    _this.toggleTrimData = _this.toggleValue.bind(_this, 'shouldTrimData');
 	    _this.toggleSkipDefaultProperties = _this.toggleValue.bind(_this, 'skip_default_properties');
 	    _this.toggleNotSupportedProperties = _this.toggleValue.bind(_this, 'not_supported_properties');
+	    _this.toggleRename = _this.toggleValue.bind(_this, 'should_rename');
 	    _this.togglePrettyPrint = _this.toggleValue.bind(_this, 'pretty_print');
 	    _this.toggleAudioLayers = _this.toggleValue.bind(_this, 'audio:isEnabled');
 	    _this.toggleRasterizeWaveform = _this.toggleValue.bind(_this, 'audio:shouldRaterizeWaveform');
@@ -150824,6 +150826,11 @@
 	                description: 'Only check this if you need specific properties for uses  other that the player.',
 	                toggleItem: this.toggleNotSupportedProperties,
 	                active: this.props.settings ? this.props.settings.not_supported_properties : false }),
+	              _react2.default.createElement(_SettingsListItem2.default, {
+	                title: 'Rename gradients',
+	                description: 'Give gradient fills and strokes unique names before export to avoid broken gradients in Lottie players.',
+	                toggleItem: this.toggleRename,
+	                active: this.props.settings ? (this.props.settings.should_rename !== undefined ? this.props.settings.should_rename : true) : true }),
 	              _react2.default.createElement(_SettingsListItem2.default, {
 	                title: 'Pretty print JSON',
 	                description: 'Export in a more human readable format. Do not use for final file since filesize gets significantly larger.',

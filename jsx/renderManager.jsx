@@ -20,6 +20,7 @@ $.__bodymovin.bm_renderManager = (function () {
     var essentialPropertiesHelper = $.__bodymovin.bm_essentialPropertiesHelper;
     var assetsStorage = $.__bodymovin.assetsStorage;
     var keyframeHelper = $.__bodymovin.bm_keyframeHelper;
+    var bm_gradientRenameHelper = $.__bodymovin.bm_gradientRenameHelper;
     
     var ob = {}, pendingLayers = [], pendingComps = [], destinationPath, fsDestinationPath, currentCompID, totalLayers, currentLayer, hasExpressionsFlag;
     var currentCompUID;
@@ -265,6 +266,17 @@ $.__bodymovin.bm_renderManager = (function () {
         return comp;
     }
 
+    function renameGradientsIfNeeded(comp) {
+        var currentCompSettings = settingsHelper.get();
+        var shouldRename = currentCompSettings.should_rename !== undefined ? currentCompSettings.should_rename : true;
+        if (!shouldRename) {
+            return;
+        }
+
+        bm_eventDispatcher.sendEvent('bm:render:update', {type: 'update', message: 'Renaming gradients', compId: currentCompID, progress: 0});
+        bm_gradientRenameHelper.renameGradientsInComp(comp);
+    }
+
     function render(
         comp,
         destination,
@@ -305,6 +317,7 @@ $.__bodymovin.bm_renderManager = (function () {
         hasExpressionsFlag = false;
         currentCompID = renderingCompSource.id;
         currentCompUID = compUid;
+        renameGradientsIfNeeded(comp);
 
         bm_ProjectHelper.init();
         bm_eventDispatcher.sendEvent('bm:render:update', {type: 'update', message: 'Starting Render', compId: currentCompID, progress: 0});
